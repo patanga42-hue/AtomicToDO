@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1" />
+	<title>AtomicTodo — App</title>
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+	<link rel="stylesheet" href="/styles.css" />
+	<script src="https://unpkg.com/@supabase/supabase-js@2"></script>
+	<script src="/api/public-config.js"></script>
+</head>
+<body class="app">
+	<div class="bg">
+		<div class="blob b1"></div>
+		<div class="blob b2"></div>
+		<div class="grain"></div>
+	</div>
+
+	<header class="app-header">
+		<div class="logo">⚡️ AtomicTodo</div>
+		<div class="header-actions">
+			<button id="themeToggle" class="btn btn-ghost" title="Theme">Theme</button>
+			<button id="proBtn" class="btn btn-primary">Go Pro</button>
+			<div id="userMenu" class="user-menu">
+				<img id="avatar" class="avatar" alt="" />
+				<div class="menu" id="menu" hidden>
+					<button id="signOut" class="menu-item">Sign out</button>
+				</div>
+			</div>
+		</div>
+	</header>
+
+	<main class="app-main">
+		<section class="todos">
+			<div class="composer">
+				<input id="newTitle" placeholder="Add a tiny task..." />
+				<select id="recurrence">
+					<option value="none">One-time</option>
+					<option value="daily">Daily</option>
+					<option value="weekly">Weekly</option>
+					<option value="weekdays">Weekdays</option>
+				</select>
+				<input id="dueDate" type="date" />
+				<button id="addBtn" class="btn btn-primary">Add</button>
+			</div>
+			<ul id="list" class="list"></ul>
+			<div class="tabs">
+				<button class="tab active" data-tab="listView">List</button>
+				<button class="tab" data-tab="calendarView">Calendar</button>
+			</div>
+			<div id="calendarView" class="calendar" hidden></div>
+		</section>
+		<aside class="motivator">
+			<div class="panel" id="motivatorPanel">
+				<h3>Motivator</h3>
+				<div id="streak">Streak: 0</div>
+				<div id="quip" class="quip"></div>
+				<div id="tip" class="tip"></div>
+			</div>
+			<div class="pro-gated">
+				<h4>Pro Goodies</h4>
+				<ul>
+					<li>Custom themes</li>
+					<li>Recurring tasks</li>
+					<li>Calendar view</li>
+					<li>Reminders</li>
+				</ul>
+				<button id="proAsideBtn" class="btn btn-primary">Unlock Pro</button>
+			</div>
+		</aside>
+	</main>
+
+	<script src="/motivation.js"></script>
+	<script src="/app.js"></script>
+</body>
+</html>
